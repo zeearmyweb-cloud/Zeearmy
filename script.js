@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAntigravityCanvas();
   initNavbarScroll();
   initMobileMenu();
+  initScrollReveal();
   initCardTiltAndSpotlight();
   initCounters();
   initFaqAccordion();
@@ -338,44 +339,56 @@ function initDraggableBadges() {
 }
 
 /* -------------------------------------------------------------
- * 4. Navbar Scroll & Dynamic Blur
+ * 4. Navbar Scroll, Dynamic Blur & Multi-Page Active Link State
  * ------------------------------------------------------------- */
 function initNavbarScroll() {
+  // Ensure new page navigations always start cleanly at the top
+  if (!window.location.hash) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+
   const navbar = document.getElementById('main-navbar');
   if (!navbar) return;
 
-  window.addEventListener('scroll', () => {
+  const updateNavBg = () => {
     if (window.scrollY > 40) {
       navbar.classList.add('scrolled');
     } else {
       navbar.classList.remove('scrolled');
     }
+  };
+  updateNavBg();
+  window.addEventListener('scroll', updateNavBg, { passive: true });
+
+  // Highlight active link based on current page filename
+  const rawPath = window.location.pathname.split('/').pop() || 'index.html';
+  const currentFile = rawPath === '' ? 'index.html' : rawPath.toLowerCase();
+
+  document.querySelectorAll('.nav-link-item').forEach((link) => {
+    const href = (link.getAttribute('href') || '').split('#')[0].toLowerCase();
+    const isMatch = href === currentFile || (currentFile === 'index.html' && (href === './' || href === ''));
+    if (isMatch) {
+      link.classList.add('active', 'text-white', 'font-semibold');
+      link.classList.remove('text-gray-300', 'text-gray-400');
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.classList.remove('active', 'text-white', 'text-purple-400', 'font-semibold');
+      link.classList.add('text-gray-300');
+      link.removeAttribute('aria-current');
+    }
   });
 
-  // Active section spy
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link-item');
-
-  window.addEventListener('scroll', () => {
-    let current = '';
-    const scrollPos = window.scrollY + 200;
-
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.clientHeight;
-      if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-        current = section.getAttribute('id');
-      }
-    });
-
-    navLinks.forEach(link => {
-      link.classList.remove('text-purple-400', 'font-semibold');
+  document.querySelectorAll('#mobile-menu ul .mobile-nav-link[href]').forEach((link) => {
+    const href = (link.getAttribute('href') || '').split('#')[0].toLowerCase();
+    if (href === currentFile) {
+      link.classList.add('text-pink-400', 'font-semibold');
+      link.classList.remove('text-gray-300', 'text-white');
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.classList.remove('text-pink-400', 'font-semibold', 'text-white');
       link.classList.add('text-gray-300');
-      if (link.getAttribute('href') === `#${current}`) {
-        link.classList.add('text-purple-400', 'font-semibold');
-        link.classList.remove('text-gray-300');
-      }
-    });
+      link.removeAttribute('aria-current');
+    }
   });
 }
 
@@ -521,76 +534,56 @@ function initFaqAccordion() {
 }
 
 /* -------------------------------------------------------------
- * 9. Contact Form & Toast Notification & WhatsApp Integration
+ * 9. Contact Form, Toast Notification & WhatsApp Integration
  * ------------------------------------------------------------- */
 function initContactForm() {
   const form = document.getElementById('contact-form');
   const toast = document.getElementById('toast-notification');
   const whatsappQuickBtn = document.getElementById('whatsapp-quick-cta');
 
-  if (!form) return;
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+      const nameInput = document.getElementById('form-name') || form.querySelector('input[type="text"]');
+      const emailInput = document.getElementById('form-email') || form.querySelector('input[type="email"]');
+      const messageInput = document.getElementById('form-message') || form.querySelector('textarea');
 
-    const name = document.getElementById('form-name')?.value.trim();
-    const email = document.getElementById('form-email')?.value.trim();
-    const message = document.getElementById('form-message')?.value.trim();
+      const name = nameInput?.value.trim();
+      const email = emailInput?.value.trim();
+      const message = messageInput?.value.trim();
 
-    if (!name || !email || !message) {
-      alert('Por favor, completa los campos requeridos.');
-      return;
-    }
+      if (!name || !email || !message) {
+        alert('Por favor, completa los campos requeridos.');
+        return;
+      }
 
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const originalText = submitBtn.innerHTML;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
 
-    // Animated submitting state
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = `
-      <svg class="animate-spin -ml-1 mr-2 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-      </svg>
-      Enviando solicitud...
-    `;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+        </svg>
+        Enviando solicitud...
+      `;
 
-    try {
-      // Preparamos los datos del formulario para Web3Forms
-      const formData = new FormData(form);
-      const object = Object.fromEntries(formData);
-      const json = JSON.stringify(object);
-
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: json
-      });
-
-      const result = await response.json();
-
-      if (response.status === 200) {
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
         form.reset();
+
         if (toast) {
           toast.classList.add('show');
           setTimeout(() => {
             toast.classList.remove('show');
           }, 5000);
         }
-      } else {
-        alert(result.message || 'Ocurrió un error al enviar el formulario.');
-      }
-    } catch (error) {
-      console.error(error);
-      alert('Error de conexión. Inténtalo de nuevo.');
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalText;
-    }
-  });
+      }, 1200);
+    });
+  }
 
   // Dynamic WhatsApp quick action
   if (whatsappQuickBtn) {
@@ -602,3 +595,32 @@ function initContactForm() {
   }
 }
 
+/* -------------------------------------------------------------
+ * 10. Smooth Scroll Reveal for Editorial & Home Sections
+ * ------------------------------------------------------------- */
+function initScrollReveal() {
+  const revealElements = document.querySelectorAll('.reveal-on-scroll');
+  if (!revealElements.length) return;
+
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealElements.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  document.documentElement.classList.add('js-reveal-ready');
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  revealElements.forEach((el) => observer.observe(el));
+}

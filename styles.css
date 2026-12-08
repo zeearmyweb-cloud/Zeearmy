@@ -2,7 +2,7 @@
    zeearmy - Modern Antigravity Landing Page Stylesheet
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
 
 :root {
   --bg-deep: #060609;
@@ -386,4 +386,168 @@ body {
   transform: translate(-50%, 0);
   opacity: 1;
   pointer-events: auto;
+}
+
+/* ==========================================================================
+   Redesigned Minimal Navbar, Horizon Hero & Statement
+   ========================================================================== */
+
+.font-editorial-serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Minimal Transparent Top Navbar */
+.minimal-top-nav {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease, padding 0.35s ease;
+}
+
+.minimal-top-nav.scrolled {
+  background: rgba(6, 6, 9, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Active Navigation Link Indicator */
+.nav-link-item {
+  position: relative;
+}
+
+.nav-link-item.active {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.nav-link-item.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #8B5CF6 0%, #E879F9 100%);
+  box-shadow: 0 0 10px rgba(232, 121, 249, 0.75);
+}
+
+/* Subtle Architectural Hero Grid with radial vignette */
+.hero-architectural-grid {
+  background-size: 58px 58px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 35%, transparent 92%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 35%, transparent 92%);
+}
+
+/* Bottom-center Diffuse Radial Horizon Glow */
+.hero-horizon-glow {
+  background: radial-gradient(
+    ellipse 55% 65% at 50% 78%,
+    rgba(139, 92, 246, 0.52) 0%,
+    rgba(124, 58, 237, 0.32) 38%,
+    rgba(232, 121, 249, 0.14) 62%,
+    transparent 82%
+  );
+  filter: blur(28px);
+}
+
+/* Hero Pill CTA with thin purple border & soft outer glow */
+.hero-pill-cta {
+  background: rgba(9, 8, 16, 0.92);
+  color: #FFFFFF;
+  border: 1px solid #8B5CF6;
+  box-shadow:
+    0 0 22px 2px rgba(139, 92, 246, 0.52),
+    0 0 46px 6px rgba(124, 58, 237, 0.25),
+    inset 0 0 12px rgba(139, 92, 246, 0.15);
+  transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-pill-cta:hover {
+  background: rgba(18, 13, 34, 0.96);
+  border-color: #E879F9;
+  box-shadow:
+    0 0 28px 4px rgba(192, 132, 252, 0.68),
+    0 0 58px 10px rgba(124, 58, 237, 0.38),
+    inset 0 0 16px rgba(232, 121, 249, 0.22);
+  transform: translateY(-2px);
+}
+
+/* Minimal 4-point star subtle twinkle */
+@keyframes starPulseSubtle {
+  0%, 100% { opacity: 0.45; transform: scale(0.95); }
+  50% { opacity: 0.95; transform: scale(1.08); }
+}
+
+.hero-star {
+  animation: starPulseSubtle 4.5s ease-in-out infinite;
+}
+
+.hero-star-delayed {
+  animation: starPulseSubtle 5.5s ease-in-out 1.8s infinite;
+}
+
+/* Smooth entrance animation */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-fade-up {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-fade-up-delay-1 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.hero-fade-up-delay-2 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+/* Home Minimal Specialty Cards (Translucent dark bg, fine border & subtle purple hover glow) */
+.home-specialty-card {
+  background: rgba(14, 13, 24, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.32s ease,
+              background-color 0.32s ease,
+              box-shadow 0.32s ease;
+}
+
+.home-specialty-card:hover {
+  background: rgba(20, 17, 36, 0.78);
+  border-color: rgba(139, 92, 246, 0.42);
+  box-shadow:
+    0 18px 40px -14px rgba(0, 0, 0, 0.78),
+    0 0 28px -6px rgba(124, 58, 237, 0.34);
+  transform: translateY(-4px);
+}
+
+/* Smooth Scroll Reveal Animation */
+html.js-reveal-ready .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.js-reveal-ready .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
