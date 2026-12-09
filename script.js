@@ -3,7 +3,58 @@
  * Interactive Physics, Floating Particles, 3D Card Tilt, Form Handlers & Smooth FX
  */
 
+// Disable automatic scroll restoration & jump instantaneously to top on route load
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+if (!window.location.hash) {
+  window.scrollTo(0, 0);
+}
+
+function normalizeRoutePath(path) {
+  const segment = (path || '')
+    .split('#')[0]
+    .split('?')[0]
+    .trim()
+    .toLowerCase()
+    .replace(/\/+$/, '')
+    .split('/')
+    .pop() || '';
+  const slug = segment.replace(/^\.+$/, '').replace(/\.html$/, '');
+  return slug === '' || slug === 'index' ? '' : slug;
+}
+
+function resetPageViewState() {
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (mobileMenu) {
+    mobileMenu.classList.add('menu-instant-close', 'hidden', 'opacity-0', 'translate-y-[-10px]');
+    mobileMenu.classList.remove('is-open');
+  }
+  document.body.style.overflow = '';
+
+  const mainEl = document.querySelector('main');
+  const footerEl = document.querySelector('footer');
+  if (mainEl) {
+    mainEl.style.opacity = '';
+    mainEl.style.transition = '';
+  }
+  if (footerEl) {
+    footerEl.style.opacity = '';
+    footerEl.style.transition = '';
+  }
+}
+
+window.addEventListener('pageshow', (event) => {
+  resetPageViewState();
+  if (event.persisted && !window.location.hash) {
+    window.scrollTo(0, 0);
+  }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
   initCursorGlow();
   initAntigravityCanvas();
   initNavbarScroll();
@@ -17,30 +68,52 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* -------------------------------------------------------------
- * 1. Ambient Cursor Glow Follower
+ * 1. Ambient Cursor Glow Follower (Desktop GPU translate3d, on-demand rAF)
  * ------------------------------------------------------------- */
 function initCursorGlow() {
   const cursorGlow = document.querySelector('.cursor-glow');
   if (!cursorGlow) return;
 
+  const isDesktopPointer = window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)').matches;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!isDesktopPointer || prefersReducedMotion) return;
+
+  const halfSize = 200;
   let mouseX = window.innerWidth / 2;
   let mouseY = window.innerHeight / 2;
   let currentX = mouseX;
   let currentY = mouseY;
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  });
+  let rafId = null;
 
   function animateCursor() {
-    currentX += (mouseX - currentX) * 0.12;
-    currentY += (mouseY - currentY) * 0.12;
-    cursorGlow.style.left = `${currentX}px`;
-    cursorGlow.style.top = `${currentY}px`;
-    requestAnimationFrame(animateCursor);
+    const dx = mouseX - currentX;
+    const dy = mouseY - currentY;
+
+    if (Math.abs(dx) < 0.4 && Math.abs(dy) < 0.4) {
+      currentX = mouseX;
+      currentY = mouseY;
+      cursorGlow.style.transform = `translate3d(${(currentX - halfSize).toFixed(1)}px, ${(currentY - halfSize).toFixed(1)}px, 0)`;
+      rafId = null;
+      return;
+    }
+
+    currentX += dx * 0.14;
+    currentY += dy * 0.14;
+    cursorGlow.style.transform = `translate3d(${(currentX - halfSize).toFixed(1)}px, ${(currentY - halfSize).toFixed(1)}px, 0)`;
+    rafId = requestAnimationFrame(animateCursor);
   }
-  animateCursor();
+
+  window.addEventListener(
+    'mousemove',
+    (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (rafId === null) {
+        rafId = requestAnimationFrame(animateCursor);
+      }
+    },
+    { passive: true }
+  );
 }
 
 /* -------------------------------------------------------------
@@ -53,13 +126,25 @@ function initAntigravityCanvas() {
   const ctx = canvas.getContext('2d');
   let width, height;
 
+  let resizeRaf = null;
   function resize() {
     const hero = canvas.parentElement;
+    if (!hero) return;
     width = canvas.width = hero.offsetWidth;
     height = canvas.height = hero.offsetHeight;
   }
   resize();
-  window.addEventListener('resize', resize);
+  window.addEventListener(
+    'resize',
+    () => {
+      if (resizeRaf !== null) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = null;
+        resize();
+      });
+    },
+    { passive: true }
+  );
 
   // Mouse tracking on canvas
   const mouse = {
@@ -326,42 +411,57 @@ function initDraggableBadges() {
  * 4. Navbar Scroll, Dynamic Blur & Multi-Page Active Link State
  * ------------------------------------------------------------- */
 function initNavbarScroll() {
-  // Ensure new page navigations always start cleanly at the top
+  // Ensure new page navigations always start instantaneously at the top (no smooth scroll)
   if (!window.location.hash) {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   }
 
   const navbar = document.getElementById('main-navbar');
   if (!navbar) return;
 
-  const updateNavBg = () => {
-    if (window.scrollY > 40) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  };
-  updateNavBg();
-  window.addEventListener('scroll', updateNavBg, { passive: true });
+  // Use IntersectionObserver on a zero-cost 40px top sentinel instead of per-pixel scroll listeners
+  if ('IntersectionObserver' in window) {
+    const sentinel = document.createElement('div');
+    sentinel.setAttribute('aria-hidden', 'true');
+    sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:40px;pointer-events:none;visibility:hidden;';
+    document.body.prepend(sentinel);
 
-  // Highlight active link based on current route (supports Clean URLs and .html)
-  const normalizeRoute = (path) => {
-    const segment = (path || '')
-      .split('#')[0]
-      .split('?')[0]
-      .trim()
-      .toLowerCase()
-      .replace(/\/+$/, '')
-      .split('/')
-      .pop() || '';
-    const slug = segment.replace(/^\.+$/, '').replace(/\.html$/, '');
-    return slug === '' || slug === 'index' ? '' : slug;
-  };
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        const isAtTop = entries[0].isIntersecting;
+        navbar.classList.toggle('scrolled', !isAtTop);
+      },
+      { threshold: 0 }
+    );
+    navObserver.observe(sentinel);
+  } else {
+    let ticking = false;
+    let isScrolled = false;
+    const updateNavBg = () => {
+      const nextScrolled = window.scrollY > 40;
+      if (nextScrolled !== isScrolled) {
+        isScrolled = nextScrolled;
+        navbar.classList.toggle('scrolled', isScrolled);
+      }
+      ticking = false;
+    };
+    updateNavBg();
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateNavBg);
+        }
+      },
+      { passive: true }
+    );
+  }
 
-  const currentRoute = normalizeRoute(window.location.pathname);
+  const currentRoute = normalizeRoutePath(window.location.pathname);
 
   document.querySelectorAll('.nav-link-item').forEach((link) => {
-    const linkRoute = normalizeRoute(link.getAttribute('href'));
+    const linkRoute = normalizeRoutePath(link.getAttribute('href'));
     if (linkRoute === currentRoute) {
       link.classList.add('active', 'text-white', 'font-semibold');
       link.classList.remove('text-gray-300', 'text-gray-400');
@@ -374,7 +474,7 @@ function initNavbarScroll() {
   });
 
   document.querySelectorAll('#mobile-menu ul .mobile-nav-link[href]').forEach((link) => {
-    const linkRoute = normalizeRoute(link.getAttribute('href'));
+    const linkRoute = normalizeRoutePath(link.getAttribute('href'));
     if (linkRoute === currentRoute) {
       link.classList.add('text-pink-400', 'font-semibold');
       link.classList.remove('text-gray-300', 'text-white');
@@ -388,37 +488,121 @@ function initNavbarScroll() {
 }
 
 /* -------------------------------------------------------------
- * 5. Mobile Navigation Menu Toggle
+ * 5. Mobile Navigation Menu Toggle (Instant 0ms Close on Route Change)
  * ------------------------------------------------------------- */
 function initMobileMenu() {
   const menuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
   const closeBtn = document.getElementById('mobile-menu-close');
-  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
   if (!menuBtn || !mobileMenu) return;
 
-  function toggleMenu(show) {
-    if (show) {
-      mobileMenu.classList.remove('hidden');
-      setTimeout(() => {
-        mobileMenu.classList.remove('opacity-0', 'translate-y-[-10px]');
-      }, 10);
-      document.body.style.overflow = 'hidden';
-    } else {
-      mobileMenu.classList.add('opacity-0', 'translate-y-[-10px]');
-      setTimeout(() => {
-        mobileMenu.classList.add('hidden');
-      }, 300);
-      document.body.style.overflow = '';
+  let openRaf1 = null;
+  let openRaf2 = null;
+
+  function cancelPendingOpen() {
+    if (openRaf1 !== null) {
+      cancelAnimationFrame(openRaf1);
+      openRaf1 = null;
+    }
+    if (openRaf2 !== null) {
+      cancelAnimationFrame(openRaf2);
+      openRaf2 = null;
     }
   }
 
-  menuBtn.addEventListener('click', () => toggleMenu(true));
-  if (closeBtn) closeBtn.addEventListener('click', () => toggleMenu(false));
+  function closeMenuInstant() {
+    cancelPendingOpen();
+    mobileMenu.classList.remove('is-open');
+    mobileMenu.classList.add('menu-instant-close', 'hidden', 'opacity-0', 'translate-y-[-10px]');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
 
-  mobileLinks.forEach(link => {
-    link.addEventListener('click', () => toggleMenu(false));
+  function openMenu() {
+    cancelPendingOpen();
+    mobileMenu.classList.remove('menu-instant-close', 'hidden');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+
+    openRaf1 = requestAnimationFrame(() => {
+      openRaf1 = null;
+      openRaf2 = requestAnimationFrame(() => {
+        openRaf2 = null;
+        mobileMenu.classList.add('is-open');
+        mobileMenu.classList.remove('opacity-0', 'translate-y-[-10px]');
+      });
+    });
+  }
+
+  menuBtn.addEventListener('click', () => {
+    const isHidden = mobileMenu.classList.contains('hidden');
+    if (isHidden) {
+      openMenu();
+    } else {
+      closeMenuInstant();
+    }
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeMenuInstant);
+  }
+
+  // Close instantaneously on any link inside #mobile-menu & clear old view before route change
+  const currentRoute = normalizeRoutePath(window.location.pathname);
+  const allMenuLinks = mobileMenu.querySelectorAll('a[href]');
+
+  allMenuLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      // Unmount/hide menu modal immediately (0ms, transition: none)
+      closeMenuInstant();
+
+      const rawHref = (link.getAttribute('href') || '').trim();
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) {
+        return;
+      }
+
+      const isPlainLeftClick =
+        e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && !e.defaultPrevented;
+      if (!isPlainLeftClick || link.target === '_blank' || link.hasAttribute('download')) {
+        return;
+      }
+
+      let targetUrl;
+      try {
+        targetUrl = new URL(link.href, window.location.origin);
+      } catch {
+        return;
+      }
+
+      if (targetUrl.origin !== window.location.origin) {
+        return;
+      }
+
+      const targetRoute = normalizeRoutePath(targetUrl.pathname);
+
+      // Same route without hash: stay on current view & scroll instantly to top
+      if (targetRoute === currentRoute && !targetUrl.hash) {
+        e.preventDefault();
+        window.scrollTo(0, 0);
+        return;
+      }
+
+      // Navigating to another internal route: clear previous view text immediately & reset scroll
+      if (targetRoute !== currentRoute) {
+        window.scrollTo(0, 0);
+        const mainEl = document.querySelector('main');
+        const footerEl = document.querySelector('footer');
+        if (mainEl) {
+          mainEl.style.transition = 'none';
+          mainEl.style.opacity = '0';
+        }
+        if (footerEl) {
+          footerEl.style.transition = 'none';
+          footerEl.style.opacity = '0';
+        }
+      }
+    });
   });
 }
 
@@ -437,44 +621,70 @@ function initCardTiltAndSpotlight() {
   }
 
   let listenersAttached = false;
+  let resizeRaf = null;
   const handlers = new Map();
 
   function attachDesktopListeners() {
     if (listenersAttached || isMobileOrTouch()) return;
 
     cards.forEach((card) => {
+      let cachedRect = null;
+      let moveRaf = null;
+      let lastClientX = 0;
+      let lastClientY = 0;
+
+      const onEnter = () => {
+        cachedRect = card.getBoundingClientRect();
+      };
+
+      const applyTilt = () => {
+        moveRaf = null;
+        const rect = cachedRect || card.getBoundingClientRect();
+        cachedRect = rect;
+        const x = lastClientX - rect.left;
+        const y = lastClientY - rect.top;
+
+        // Update CSS variables for radial spotlight (positioned via GPU translate3d)
+        card.style.setProperty('--mouse-x', `${x.toFixed(1)}px`);
+        card.style.setProperty('--mouse-y', `${y.toFixed(1)}px`);
+
+        // 3D tilt calculation
+        const centerX = rect.width / 2 || 1;
+        const centerY = rect.height / 2 || 1;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translate3d(0, -4px, 0)`;
+      };
+
       const onMove = (e) => {
         if (isMobileOrTouch()) return;
         if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
 
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        // Update CSS variables for radial spotlight
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-
-        // 3D tilt calculation
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -6; // max 6 deg
-        const rotateY = ((x - centerX) / centerX) * 6;
-
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        lastClientX = e.clientX;
+        lastClientY = e.clientY;
+        if (moveRaf === null) {
+          moveRaf = requestAnimationFrame(applyTilt);
+        }
       };
 
       const onLeave = () => {
+        if (moveRaf !== null) {
+          cancelAnimationFrame(moveRaf);
+          moveRaf = null;
+        }
+        cachedRect = null;
         if (isMobileOrTouch()) {
           card.style.removeProperty('transform');
           return;
         }
-        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)';
       };
 
-      card.addEventListener('mousemove', onMove);
-      card.addEventListener('mouseleave', onLeave);
-      handlers.set(card, { onMove, onLeave });
+      card.addEventListener('mouseenter', onEnter, { passive: true });
+      card.addEventListener('mousemove', onMove, { passive: true });
+      card.addEventListener('mouseleave', onLeave, { passive: true });
+      handlers.set(card, { onEnter, onMove, onLeave });
     });
 
     listenersAttached = true;
@@ -482,7 +692,8 @@ function initCardTiltAndSpotlight() {
 
   function detachDesktopListeners() {
     if (listenersAttached) {
-      handlers.forEach(({ onMove, onLeave }, card) => {
+      handlers.forEach(({ onEnter, onMove, onLeave }, card) => {
+        card.removeEventListener('mouseenter', onEnter);
         card.removeEventListener('mousemove', onMove);
         card.removeEventListener('mouseleave', onLeave);
       });
@@ -506,39 +717,51 @@ function initCardTiltAndSpotlight() {
   }
 
   syncDeviceMode();
-  window.addEventListener('resize', syncDeviceMode, { passive: true });
+  window.addEventListener(
+    'resize',
+    () => {
+      if (resizeRaf !== null) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = null;
+        syncDeviceMode();
+      });
+    },
+    { passive: true }
+  );
   mobileOrTouchQuery.addEventListener?.('change', syncDeviceMode);
   desktopMouseQuery.addEventListener?.('change', syncDeviceMode);
 }
 
 /* -------------------------------------------------------------
- * 7. Animated Metric Counters
+ * 7. Animated Metric Counters (requestAnimationFrame + auto-disconnect)
  * ------------------------------------------------------------- */
 function initCounters() {
   const counterElements = document.querySelectorAll('.counter-value');
+  if (!counterElements.length) return;
   let animated = false;
 
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting && !animated) {
         animated = true;
-        counterElements.forEach(counter => {
-          const target = parseInt(counter.getAttribute('data-target'), 10);
-          const duration = 2000;
-          const stepTime = 30;
-          const steps = duration / stepTime;
-          const increment = target / steps;
-          let current = 0;
+        observer.disconnect();
+        const duration = 1600;
+        const startTime = performance.now();
 
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-              counter.textContent = target;
-              clearInterval(timer);
+        counterElements.forEach((counter) => {
+          const target = parseInt(counter.getAttribute('data-target'), 10) || 0;
+
+          function tick(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            counter.textContent = Math.round(eased * target);
+            if (progress < 1) {
+              requestAnimationFrame(tick);
             } else {
-              counter.textContent = Math.floor(current);
+              counter.textContent = target;
             }
-          }, stepTime);
+          }
+          requestAnimationFrame(tick);
         });
       }
     });
