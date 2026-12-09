@@ -44,13 +44,6 @@
 </head>
 <body class="bg-[#060609] text-white selection:bg-purple-600 selection:text-white">
 
-  <!-- Ambient Glowing Background Elements -->
-  <div class="ambient-glow">
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-    <div class="glow-orb orb-3"></div>
-  </div>
-
   <!-- Cursor Follower Light Effect -->
   <div class="cursor-glow hidden md:block"></div>
 
@@ -129,15 +122,15 @@
     </div>
   </header>
 
-  <main class="relative">
+  <main class="relative bg-[#060609]">
 
     <!-- Subtle Architectural Background Grid & Minimalist 4-Point Stars -->
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-[560px] overflow-hidden">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-[520px] overflow-hidden">
       <div class="hero-architectural-grid absolute inset-0"></div>
-      <svg class="hero-star absolute top-[24%] left-[9%] w-3 h-3 text-white/70" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg class="hero-star absolute top-[24%] left-[9%] w-3 h-3 text-white/65" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 0C12.7 6.8 17.2 11.3 24 12C17.2 12.7 12.7 17.2 12 24C11.3 17.2 6.8 12.7 0 12C6.8 11.3 11.3 6.8 12 0Z"/>
       </svg>
-      <svg class="hero-star-delayed hidden sm:block absolute top-[30%] right-[11%] w-2.5 h-2.5 text-purple-200/60" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg class="hero-star-delayed hidden sm:block absolute top-[30%] right-[11%] w-2.5 h-2.5 text-purple-200/50" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 0C12.7 6.8 17.2 11.3 24 12C17.2 12.7 12.7 17.2 12 24C11.3 17.2 6.8 12.7 0 12C6.8 11.3 11.3 6.8 12 0Z"/>
       </svg>
     </div>
@@ -145,73 +138,73 @@
     <!-- ============================================================== -->
     <!-- SECCIÓN: SERVICIOS (Enfocado Exclusivamente en Desarrollo Web)  -->
     <!-- ============================================================== -->
-    <section id="servicios" class="pt-32 sm:pt-40 pb-20 sm:pb-24 px-4 sm:px-6 relative z-10 bg-gradient-to-b from-transparent via-[#0d0d19]/40 to-transparent">
+    <section id="servicios" class="pt-32 sm:pt-40 pb-20 sm:pb-24 px-4 sm:px-6 relative z-10">
       <div class="max-w-6xl mx-auto">
         
         <div class="text-center max-w-3xl mx-auto mb-16 hero-fade-up">
-          <span class="text-xs font-bold tracking-widest text-pink-400 uppercase bg-purple-900/30 border border-purple-500/20 px-3.5 py-1.5 rounded-full inline-block mb-4">
+          <span class="editorial-eyebrow-pill text-[10px] sm:text-[11px] font-medium tracking-[0.2em] uppercase px-3.5 py-1.5 rounded-full inline-block mb-5">
             Servicio Especializado
           </span>
-          <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-6 tracking-tight">
-            Nuestro Único Enfoque: <span class="text-gradient">Desarrollo Web</span>
+          <h1 class="text-white text-2xl sm:text-4xl md:text-[42px] leading-[1.22] tracking-[0.05em] font-light uppercase mb-6">
+            Nuestro Único Enfoque: <span class="font-editorial-serif normal-case text-[1.22em] text-purple-200 tracking-normal">Desarrollo Web</span>
           </h1>
-          <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+          <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
             Nos dedicamos con obsesión a una sola disciplina y la dominamos al máximo: diseñamos y programamos sitios web a medida con arquitectura moderna, rendimiento extremo y estética interactiva.
           </p>
         </div>
 
         <!-- Master Flagship Card: Desarrollo Web -->
-        <div class="glass-card card-spotlight p-8 sm:p-12 border-purple-500/40 shadow-[0_0_40px_rgba(124,58,237,0.2)] mb-10 hero-fade-up-delay-1">
+        <div class="editorial-surface-panel rounded-2xl p-6 sm:p-10 mb-10 hero-fade-up-delay-1">
           
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-10 border-b border-white/10">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-9 border-b border-white/[0.07]">
             <div class="max-w-2xl">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-900/50 text-purple-300 border border-purple-500/30 text-xs font-semibold mb-4">
-                <span class="w-2 h-2 rounded-full bg-pink-400 animate-pulse"></span>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] text-gray-300 border border-white/[0.08] text-[11px] font-medium tracking-[0.12em] uppercase mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-300"></span>
                 <span>Ingeniería Web Boutique</span>
               </div>
-              <h3 class="font-display text-2xl sm:text-4xl font-extrabold text-white mb-4">
-                Desarrollo Web a Medida de Alto Rendimiento
+              <h3 class="text-white text-xl sm:text-2xl md:text-[28px] leading-[1.26] tracking-[0.04em] font-light uppercase mb-3.5">
+                Desarrollo Web <span class="font-editorial-serif normal-case text-[1.2em] text-purple-200 tracking-normal">a Medida</span> de Alto Rendimiento
               </h3>
-              <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+              <p class="text-gray-400 text-xs sm:text-[14.5px] leading-relaxed">
                 Construimos plataformas digitales que combinan velocidad de carga instantánea, micro-interacciones fluidas y un diseño visual pensado para convertir visitantes en clientes fidelizados.
               </p>
             </div>
 
             <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3">
-              <a href="contacto.html" class="btn-primary-gradient px-8 py-4 rounded-xl text-sm font-bold text-center tracking-wide flex items-center justify-center gap-3">
+              <a href="contacto.html" class="hero-pill-cta px-7 py-3.5 rounded-full text-xs sm:text-sm font-medium text-center tracking-wide flex items-center justify-center gap-2.5 group">
                 <span>Cotizar Proyecto Web</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"></i>
               </a>
-              <span class="text-xs text-center text-gray-400 font-mono">Entrega rápida desde 2 a 3 días hábiles</span>
+              <span class="text-[11px] text-center text-gray-500 font-mono">Entrega rápida desde 2 a 3 días hábiles</span>
             </div>
           </div>
 
           <!-- 4 Modalidades de Desarrollo Web -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-10">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 pt-9">
             
             <!-- Modalidad 1: Landing Pages -->
-            <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-purple-500/30 transition-all duration-300 flex flex-col justify-between group">
+            <div class="home-specialty-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between group">
               <div>
-                <div class="w-12 h-12 rounded-xl bg-purple-900/40 border border-purple-500/30 flex items-center justify-center text-pink-400 mb-5 group-hover:scale-110 transition-transform">
-                  <i data-lucide="layout" class="w-6 h-6"></i>
+                <div class="w-10 h-10 rounded-xl bg-purple-950/50 border border-purple-500/25 flex items-center justify-center text-purple-300 group-hover:text-pink-300 group-hover:border-purple-400/50 transition-colors duration-300 mb-5">
+                  <i data-lucide="layout" class="w-5 h-5" stroke-width="1.75"></i>
                 </div>
-                <h4 class="font-display text-lg font-bold text-white mb-2 group-hover:text-pink-300 transition-colors">
+                <h4 class="font-sans text-base sm:text-[17px] font-semibold text-white tracking-tight mb-2.5 group-hover:text-purple-100 transition-colors">
                   Landing Pages de Conversión
                 </h4>
-                <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-5">
+                <p class="text-gray-400 text-xs sm:text-[13.5px] leading-relaxed mb-5">
                   Páginas de aterrizaje diseñadas con precisión psicológica para lanzamientos, campañas publicitarias y captación masiva de prospectos.
                 </p>
-                <ul class="space-y-2 text-xs text-gray-300">
-                  <li class="flex items-center gap-2">
-                    <i data-lucide="check" class="w-3.5 h-3.5 text-pink-400 shrink-0"></i>
+                <ul class="space-y-2 text-xs text-gray-300 pt-4 border-t border-white/[0.06]">
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
                     <span>Tiempos de carga &lt; 0.8 segundos</span>
                   </li>
-                  <li class="flex items-center gap-2">
-                    <i data-lucide="check" class="w-3.5 h-3.5 text-pink-400 shrink-0"></i>
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
                     <span>Estructura orientada a ventas</span>
                   </li>
-                  <li class="flex items-center gap-2">
-                    <i data-lucide="check" class="w-3.5 h-3.5 text-pink-400 shrink-0"></i>
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
                     <span>Integración de analítica y CRM</span>
                   </li>
                 </ul>
@@ -219,28 +212,28 @@
             </div>
 
             <!-- Modalidad 2: Sitios Corporativos -->
-            <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-purple-500/30 transition-all duration-300 flex flex-col justify-between group">
+            <div class="home-specialty-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between group">
               <div>
-                <div class="w-12 h-12 rounded-xl bg-purple-900/40 border border-purple-500/30 flex items-center justify-center text-purple-300 mb-5 group-hover:scale-110 transition-transform">
-                  <i data-lucide="globe" class="w-6 h-6 text-pink-400"></i>
+                <div class="w-10 h-10 rounded-xl bg-purple-950/50 border border-purple-500/25 flex items-center justify-center text-purple-300 group-hover:text-pink-300 group-hover:border-purple-400/50 transition-colors duration-300 mb-5">
+                  <i data-lucide="globe" class="w-5 h-5" stroke-width="1.75"></i>
                 </div>
-                <h4 class="font-display text-lg font-bold text-white mb-2 group-hover:text-pink-300 transition-colors">
+                <h4 class="font-sans text-base sm:text-[17px] font-semibold text-white tracking-tight mb-2.5 group-hover:text-purple-100 transition-colors">
                   Sitios Web Corporativos
                 </h4>
-                <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-5">
+                <p class="text-gray-400 text-xs sm:text-[13.5px] leading-relaxed mb-5">
                   Presencia digital institucional para empresas que buscan transmitir autoridad, credibilidad y una identidad de marca prémium.
                 </p>
-                <ul class="space-y-2 text-xs text-gray-300">
-                  <li class="flex items-center gap-2">
-                    <i data-lucide="check" class="w-3.5 h-3.5 text-pink-400 shrink-0"></i>
+                <ul class="space-y-2 text-xs text-gray-300 pt-4 border-t border-white/[0.06]">
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
                     <span>Arquitectura multipágina escalable</span>
                   </li>
-                  <li class="flex items-center gap-2">
-                    <i data-lucide="check" class="w-3.5 h-3.5 text-pink-400 shrink-0"></i>
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
                     <span>Micro-interacciones y animaciones fluidas</span>
                   </li>
-                  <li class="flex items-center gap-2">
-                    <i data-lucide="check" class="w-3.5 h-3.5 text-pink-400 shrink-0"></i>
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
                     <span>SEO técnico optimizado para Google</span>
                   </li>
                 </ul>
@@ -248,28 +241,28 @@
             </div>
 
             <!-- Modalidad 3: Webs Informativas -->
-            <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-purple-500/30 transition-all duration-300 flex flex-col justify-between group">
+            <div class="home-specialty-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between group">
               <div>
-                <div class="w-12 h-12 rounded-xl bg-purple-900/40 border border-purple-500/30 flex items-center justify-center text-purple-300 mb-5 group-hover:scale-110 transition-transform">
-                  <i data-lucide="file-text" class="w-6 h-6 text-pink-400"></i>
+                <div class="w-10 h-10 rounded-xl bg-purple-950/50 border border-purple-500/25 flex items-center justify-center text-purple-300 group-hover:text-pink-300 group-hover:border-purple-400/50 transition-colors duration-300 mb-5">
+                  <i data-lucide="file-text" class="w-5 h-5" stroke-width="1.75"></i>
                 </div>
-                <h4 class="font-display text-lg font-bold text-white mb-2 group-hover:text-pink-300 transition-colors">
+                <h4 class="font-sans text-base sm:text-[17px] font-semibold text-white tracking-tight mb-2.5 group-hover:text-purple-100 transition-colors">
                   Webs Informativas
                 </h4>
-                <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-5">
+                <p class="text-gray-400 text-xs sm:text-[13.5px] leading-relaxed mb-5">
                   Sitios web dinámicos y estructurados para exponer tus servicios, portafolio, catálogos o información esencial de tu negocio de forma clara y atractiva.
                 </p>
-                <ul class="space-y-2 text-xs text-gray-300">
-                  <li class="flex items-center gap-2">
-                    <i data-lucide="check" class="w-3.5 h-3.5 text-pink-400 shrink-0"></i>
+                <ul class="space-y-2 text-xs text-gray-300 pt-4 border-t border-white/[0.06]">
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
                     <span>Presentación clara y lectura intuitiva</span>
                   </li>
-                  <li class="flex items-center gap-2">
-                    <i data-lucide="check" class="w-3.5 h-3.5 text-pink-400 shrink-0"></i>
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
                     <span>Galerías, preguntas frecuentes y ubicación</span>
                   </li>
-                  <li class="flex items-center gap-2">
-                    <i data-lucide="check" class="w-3.5 h-3.5 text-pink-400 shrink-0"></i>
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
                     <span>Contacto directo a WhatsApp y redes</span>
                   </li>
                 </ul>
@@ -277,28 +270,28 @@
             </div>
 
             <!-- Modalidad 4: Tiendas Online -->
-            <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-purple-500/30 transition-all duration-300 flex flex-col justify-between group">
+            <div class="home-specialty-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between group">
               <div>
-                <div class="w-12 h-12 rounded-xl bg-purple-900/40 border border-purple-500/30 flex items-center justify-center text-purple-300 mb-5 group-hover:scale-110 transition-transform">
-                  <i data-lucide="shopping-bag" class="w-6 h-6 text-pink-400"></i>
+                <div class="w-10 h-10 rounded-xl bg-purple-950/50 border border-purple-500/25 flex items-center justify-center text-purple-300 group-hover:text-pink-300 group-hover:border-purple-400/50 transition-colors duration-300 mb-5">
+                  <i data-lucide="shopping-bag" class="w-5 h-5" stroke-width="1.75"></i>
                 </div>
-                <h4 class="font-display text-lg font-bold text-white mb-2 group-hover:text-pink-300 transition-colors">
+                <h4 class="font-sans text-base sm:text-[17px] font-semibold text-white tracking-tight mb-2.5 group-hover:text-purple-100 transition-colors">
                   Tiendas Online &amp; E-Commerce
                 </h4>
-                <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-5">
+                <p class="text-gray-400 text-xs sm:text-[13.5px] leading-relaxed mb-5">
                   Tiendas virtuales modernas con catálogo interactivo y carrito de compras. Los pagos se realizan mediante verificación manual con comprobante de Pago Móvil, Transferencia o USDT.
                 </p>
-                <ul class="space-y-2 text-xs text-gray-300">
-                  <li class="flex items-center gap-2">
-                    <i data-lucide="check" class="w-3.5 h-3.5 text-pink-400 shrink-0"></i>
+                <ul class="space-y-2 text-xs text-gray-300 pt-4 border-t border-white/[0.06]">
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
                     <span>Pagos vía Pago Móvil, Transferencia o USDT</span>
                   </li>
-                  <li class="flex items-center gap-2">
-                    <i data-lucide="check" class="w-3.5 h-3.5 text-pink-400 shrink-0"></i>
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
                     <span>Verificación manual mediante comprobante</span>
                   </li>
-                  <li class="flex items-center gap-2">
-                    <i data-lucide="check" class="w-3.5 h-3.5 text-pink-400 shrink-0"></i>
+                  <li class="flex items-center gap-2.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
                     <span>Experiencia de compra móvil 100% ágil</span>
                   </li>
                 </ul>
@@ -308,32 +301,40 @@
           </div>
 
           <!-- Barra de Garantías Técnicas de Desarrollo Web -->
-          <div class="mt-10 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-4 text-center sm:text-left">
+          <div class="mt-9 pt-8 border-t border-white/[0.07] grid grid-cols-2 md:grid-cols-4 gap-5 text-left">
             <div class="flex items-center gap-3">
-              <i data-lucide="zap" class="w-5 h-5 text-pink-400 shrink-0"></i>
+              <div class="w-9 h-9 rounded-lg bg-purple-950/50 border border-purple-500/25 flex items-center justify-center text-purple-300 shrink-0">
+                <i data-lucide="zap" class="w-4 h-4" stroke-width="1.75"></i>
+              </div>
               <div>
-                <h5 class="text-xs font-bold text-white">95+ PageSpeed</h5>
+                <h5 class="text-xs font-semibold text-white">95+ PageSpeed</h5>
                 <p class="text-[11px] text-gray-400">Velocidad garantizada</p>
               </div>
             </div>
             <div class="flex items-center gap-3">
-              <i data-lucide="smartphone" class="w-5 h-5 text-purple-400 shrink-0"></i>
+              <div class="w-9 h-9 rounded-lg bg-purple-950/50 border border-purple-500/25 flex items-center justify-center text-purple-300 shrink-0">
+                <i data-lucide="smartphone" class="w-4 h-4" stroke-width="1.75"></i>
+              </div>
               <div>
-                <h5 class="text-xs font-bold text-white">100% Responsive</h5>
+                <h5 class="text-xs font-semibold text-white">100% Responsive</h5>
                 <p class="text-[11px] text-gray-400">Perfecto en móviles</p>
               </div>
             </div>
             <div class="flex items-center gap-3">
-              <i data-lucide="shield-check" class="w-5 h-5 text-pink-400 shrink-0"></i>
+              <div class="w-9 h-9 rounded-lg bg-purple-950/50 border border-purple-500/25 flex items-center justify-center text-purple-300 shrink-0">
+                <i data-lucide="shield-check" class="w-4 h-4" stroke-width="1.75"></i>
+              </div>
               <div>
-                <h5 class="text-xs font-bold text-white">Seguridad SSL</h5>
+                <h5 class="text-xs font-semibold text-white">Seguridad SSL</h5>
                 <p class="text-[11px] text-gray-400">Cifrado total y CDN</p>
               </div>
             </div>
             <div class="flex items-center gap-3">
-              <i data-lucide="search" class="w-5 h-5 text-purple-400 shrink-0"></i>
+              <div class="w-9 h-9 rounded-lg bg-purple-950/50 border border-purple-500/25 flex items-center justify-center text-purple-300 shrink-0">
+                <i data-lucide="search" class="w-4 h-4" stroke-width="1.75"></i>
+              </div>
               <div>
-                <h5 class="text-xs font-bold text-white">SEO On-Page</h5>
+                <h5 class="text-xs font-semibold text-white">SEO On-Page</h5>
                 <p class="text-[11px] text-gray-400">Indexación técnica</p>
               </div>
             </div>
@@ -351,56 +352,64 @@
       <div class="max-w-4xl mx-auto">
         
         <div class="text-center mb-14">
-          <span class="text-xs font-bold tracking-widest text-pink-400 uppercase bg-purple-900/30 border border-purple-500/20 px-3.5 py-1.5 rounded-full inline-block mb-4">
+          <span class="editorial-eyebrow-pill text-[10px] sm:text-[11px] font-medium tracking-[0.2em] uppercase px-3.5 py-1.5 rounded-full inline-block mb-5">
             Dudas Comunes
           </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Preguntas <span class="text-gradient">Frecuentes</span>
+          <h2 class="text-white text-2xl sm:text-3xl md:text-[34px] leading-[1.25] tracking-[0.05em] font-light uppercase">
+            Preguntas <span class="font-editorial-serif normal-case text-[1.22em] text-purple-200 tracking-normal">Frecuentes</span>
           </h2>
         </div>
 
-        <div class="space-y-4">
+        <div class="space-y-3.5">
           
           <!-- FAQ 1 -->
-          <div class="faq-item glass-card p-6 cursor-pointer border border-white/10 transition-colors">
-            <div class="faq-trigger flex justify-between items-center">
-              <h3 class="font-semibold text-white text-base sm:text-lg">¿Cuánto tiempo toma desarrollar una Landing Page o sitio web?</h3>
-              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-purple-400 transition-transform duration-300"></i>
+          <div class="faq-item editorial-surface-panel rounded-2xl p-5 sm:p-6 cursor-pointer">
+            <div class="faq-trigger flex justify-between items-center gap-4">
+              <h3 class="font-sans font-semibold text-white text-sm sm:text-base tracking-tight">¿Cuánto tiempo toma desarrollar una Landing Page o sitio web?</h3>
+              <span class="w-8 h-8 rounded-lg bg-purple-950/50 border border-purple-500/25 flex items-center justify-center text-purple-300 shrink-0">
+                <i data-lucide="chevron-down" class="faq-icon w-4 h-4 transition-transform duration-300"></i>
+              </span>
             </div>
-            <div class="faq-content hidden mt-4 pt-4 border-t border-white/10 text-gray-300 text-sm leading-relaxed">
+            <div class="faq-content hidden mt-4 pt-4 border-t border-white/[0.07] text-gray-400 text-xs sm:text-sm leading-relaxed">
               Dependiendo del alcance, una Landing Page de alto impacto toma habitualmente de entre dos a tres días hábiles. Los sitios web corporativos o plataformas webs completas se desarrollan de entre 5 días hábiles o una semana con entregables interactivos en cada fase.
             </div>
           </div>
 
           <!-- FAQ 2 -->
-          <div class="faq-item glass-card p-6 cursor-pointer border border-white/10 transition-colors">
-            <div class="faq-trigger flex justify-between items-center">
-              <h3 class="font-semibold text-white text-base sm:text-lg">¿Qué tecnologías utilizan para programar los sitios web?</h3>
-              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-purple-400 transition-transform duration-300"></i>
+          <div class="faq-item editorial-surface-panel rounded-2xl p-5 sm:p-6 cursor-pointer">
+            <div class="faq-trigger flex justify-between items-center gap-4">
+              <h3 class="font-sans font-semibold text-white text-sm sm:text-base tracking-tight">¿Qué tecnologías utilizan para programar los sitios web?</h3>
+              <span class="w-8 h-8 rounded-lg bg-purple-950/50 border border-purple-500/25 flex items-center justify-center text-purple-300 shrink-0">
+                <i data-lucide="chevron-down" class="faq-icon w-4 h-4 transition-transform duration-300"></i>
+              </span>
             </div>
-            <div class="faq-content hidden mt-4 pt-4 border-t border-white/10 text-gray-300 text-sm leading-relaxed">
+            <div class="faq-content hidden mt-4 pt-4 border-t border-white/[0.07] text-gray-400 text-xs sm:text-sm leading-relaxed">
               Trabajamos con código limpio de máxima velocidad: HTML5 semántico, Tailwind CSS, JavaScript moderno y arquitecturas modernas optimizadas. No usamos plantillas lentas ni constructores sobrecargados; cada página se desarrolla a medida para garantizar tiempos de carga menores a 1 segundo y un diseño único.
             </div>
           </div>
 
           <!-- FAQ 3 -->
-          <div class="faq-item glass-card p-6 cursor-pointer border border-white/10 transition-colors">
-            <div class="faq-trigger flex justify-between items-center">
-              <h3 class="font-semibold text-white text-base sm:text-lg">¿El diseño es completamente a medida y adaptado a móviles?</h3>
-              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-purple-400 transition-transform duration-300"></i>
+          <div class="faq-item editorial-surface-panel rounded-2xl p-5 sm:p-6 cursor-pointer">
+            <div class="faq-trigger flex justify-between items-center gap-4">
+              <h3 class="font-sans font-semibold text-white text-sm sm:text-base tracking-tight">¿El diseño es completamente a medida y adaptado a móviles?</h3>
+              <span class="w-8 h-8 rounded-lg bg-purple-950/50 border border-purple-500/25 flex items-center justify-center text-purple-300 shrink-0">
+                <i data-lucide="chevron-down" class="faq-icon w-4 h-4 transition-transform duration-300"></i>
+              </span>
             </div>
-            <div class="faq-content hidden mt-4 pt-4 border-t border-white/10 text-gray-300 text-sm leading-relaxed">
+            <div class="faq-content hidden mt-4 pt-4 border-t border-white/[0.07] text-gray-400 text-xs sm:text-sm leading-relaxed">
               Absolutamente. No usamos plantillas genéricas. Cada proyecto se diseña desde cero con identidad única, animaciones fluidas e interactivas y adaptabilidad móvil perfecta.
             </div>
           </div>
 
           <!-- FAQ 4 -->
-          <div class="faq-item glass-card p-6 cursor-pointer border border-white/10 transition-colors">
-            <div class="faq-trigger flex justify-between items-center">
-              <h3 class="font-semibold text-white text-base sm:text-lg">¿Ofrecen soporte y mantenimiento post-lanzamiento?</h3>
-              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-purple-400 transition-transform duration-300"></i>
+          <div class="faq-item editorial-surface-panel rounded-2xl p-5 sm:p-6 cursor-pointer">
+            <div class="faq-trigger flex justify-between items-center gap-4">
+              <h3 class="font-sans font-semibold text-white text-sm sm:text-base tracking-tight">¿Ofrecen soporte y mantenimiento post-lanzamiento?</h3>
+              <span class="w-8 h-8 rounded-lg bg-purple-950/50 border border-purple-500/25 flex items-center justify-center text-purple-300 shrink-0">
+                <i data-lucide="chevron-down" class="faq-icon w-4 h-4 transition-transform duration-300"></i>
+              </span>
             </div>
-            <div class="faq-content hidden mt-4 pt-4 border-t border-white/10 text-gray-300 text-sm leading-relaxed">
+            <div class="faq-content hidden mt-4 pt-4 border-t border-white/[0.07] text-gray-400 text-xs sm:text-sm leading-relaxed">
               Sí. Brindamos planes de acompañamiento mensual, soporte técnico prioritario, optimizaciones de seguridad y actualizaciones continuas para garantizar que tu solución opere siempre al 100%.
             </div>
           </div>

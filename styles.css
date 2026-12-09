@@ -39,7 +39,7 @@ html {
 body {
   position: relative;
   min-height: 100vh;
-  background: radial-gradient(circle at 50% 0%, #150d2a 0%, #080711 50%, var(--bg-deep) 100%);
+  background-color: var(--bg-deep);
   color: var(--text-main);
   line-height: 1.6;
   overflow-x: hidden;
@@ -351,21 +351,30 @@ body {
 
 /* Custom form inputs */
 .form-input-custom {
-  background-color: rgba(13, 13, 20, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(9, 9, 15, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   color: #FFFFFF;
-  transition: all 0.3s ease;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-input-custom:hover {
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .form-input-custom:focus {
   outline: none;
-  background-color: rgba(18, 16, 28, 0.95);
-  border-color: #A855F7;
-  box-shadow: 0 0 20px -3px rgba(168, 85, 247, 0.45);
+  background-color: rgba(12, 12, 20, 0.96);
+  border-color: rgba(139, 92, 246, 0.55);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
 }
 
 .form-input-custom::placeholder {
   color: #6B7280;
+}
+
+.form-input-custom option {
+  background-color: #0b0b12;
+  color: #FFFFFF;
 }
 
 /* Star sparkle icon */
@@ -545,6 +554,28 @@ body {
   }
 }
 
+/* Static Editorial Surface Panel (Same minimal dark surface & fine border for large containers/forms/FAQs without hover lift) */
+.editorial-surface-panel {
+  background: rgba(14, 13, 24, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.28s ease, background-color 0.28s ease;
+}
+
+.faq-item.editorial-surface-panel:hover,
+.faq-item.editorial-surface-panel.border-purple-500\/50 {
+  background: rgba(18, 16, 32, 0.74);
+  border-color: rgba(139, 92, 246, 0.35);
+}
+
+/* Discreet Editorial Top Pill Eyebrow */
+.editorial-eyebrow-pill {
+  background: rgba(14, 13, 24, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #A1A1AA;
+}
+
 /* Smooth Scroll Reveal Animation */
 html.js-reveal-ready .reveal-on-scroll {
   opacity: 0;
@@ -571,7 +602,11 @@ html.js-reveal-ready .reveal-on-scroll.is-visible {
   .home-specialty-card,
   .home-specialty-card:hover,
   .home-specialty-card:active,
+  .editorial-surface-panel,
+  .editorial-surface-panel:hover,
+  .editorial-surface-panel:active,
   html.js-reveal-ready .home-specialty-card.reveal-on-scroll,
+  html.js-reveal-ready .editorial-surface-panel.reveal-on-scroll,
   .antigravity-badge,
   .antigravity-badge:hover,
   #servicios .grid > div.group,
@@ -585,7 +620,10 @@ html.js-reveal-ready .reveal-on-scroll.is-visible {
   }
 
   .glass-card.hero-fade-up-delay-1,
-  html.js-reveal-ready .home-specialty-card.reveal-on-scroll {
+  .home-specialty-card.hero-fade-up-delay-1,
+  .editorial-surface-panel.hero-fade-up-delay-1,
+  html.js-reveal-ready .home-specialty-card.reveal-on-scroll,
+  html.js-reveal-ready .editorial-surface-panel.reveal-on-scroll {
     opacity: 1 !important;
   }
 
