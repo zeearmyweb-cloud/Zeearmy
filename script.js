@@ -344,14 +344,25 @@ function initNavbarScroll() {
   updateNavBg();
   window.addEventListener('scroll', updateNavBg, { passive: true });
 
-  // Highlight active link based on current page filename
-  const rawPath = window.location.pathname.split('/').pop() || 'index.html';
-  const currentFile = rawPath === '' ? 'index.html' : rawPath.toLowerCase();
+  // Highlight active link based on current route (supports Clean URLs and .html)
+  const normalizeRoute = (path) => {
+    const segment = (path || '')
+      .split('#')[0]
+      .split('?')[0]
+      .trim()
+      .toLowerCase()
+      .replace(/\/+$/, '')
+      .split('/')
+      .pop() || '';
+    const slug = segment.replace(/^\.+$/, '').replace(/\.html$/, '');
+    return slug === '' || slug === 'index' ? '' : slug;
+  };
+
+  const currentRoute = normalizeRoute(window.location.pathname);
 
   document.querySelectorAll('.nav-link-item').forEach((link) => {
-    const href = (link.getAttribute('href') || '').split('#')[0].toLowerCase();
-    const isMatch = href === currentFile || (currentFile === 'index.html' && (href === './' || href === ''));
-    if (isMatch) {
+    const linkRoute = normalizeRoute(link.getAttribute('href'));
+    if (linkRoute === currentRoute) {
       link.classList.add('active', 'text-white', 'font-semibold');
       link.classList.remove('text-gray-300', 'text-gray-400');
       link.setAttribute('aria-current', 'page');
@@ -363,8 +374,8 @@ function initNavbarScroll() {
   });
 
   document.querySelectorAll('#mobile-menu ul .mobile-nav-link[href]').forEach((link) => {
-    const href = (link.getAttribute('href') || '').split('#')[0].toLowerCase();
-    if (href === currentFile) {
+    const linkRoute = normalizeRoute(link.getAttribute('href'));
+    if (linkRoute === currentRoute) {
       link.classList.add('text-pink-400', 'font-semibold');
       link.classList.remove('text-gray-300', 'text-white');
       link.setAttribute('aria-current', 'page');
