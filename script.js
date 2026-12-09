@@ -254,6 +254,12 @@ function initAntigravityCanvas() {
  * 3. Draggable / Floating Antigravity Badges (Hero Interactive)
  * ------------------------------------------------------------- */
 function initDraggableBadges() {
+  if (
+    window.innerWidth <= 768 ||
+    !window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)').matches
+  ) {
+    return;
+  }
   const badges = document.querySelectorAll('.antigravity-badge-float');
   badges.forEach((badge) => {
     let isDragging = false;
@@ -311,28 +317,6 @@ function initDraggableBadges() {
       badge.style.zIndex = '';
       badge.classList.remove('pulse-border-glow');
       targetX = currentX * 0.85; // gently settle
-      targetY = currentY * 0.85;
-    });
-
-    // Touch events for mobile
-    badge.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return;
-      isDragging = true;
-      startX = e.touches[0].clientX - currentX;
-      startY = e.touches[0].clientY - currentY;
-    }, { passive: true });
-
-    window.addEventListener('touchmove', (e) => {
-      if (!isDragging || e.touches.length !== 1) return;
-      currentX = e.touches[0].clientX - startX;
-      currentY = e.touches[0].clientY - startY;
-      badge.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-    }, { passive: true });
-
-    window.addEventListener('touchend', () => {
-      if (!isDragging) return;
-      isDragging = false;
-      targetX = currentX * 0.85;
       targetY = currentY * 0.85;
     });
   });
@@ -428,34 +412,92 @@ function initMobileMenu() {
 }
 
 /* -------------------------------------------------------------
- * 6. 3D Card Tilt & Mouse Spotlight Effect
+ * 6. 3D Card Tilt & Mouse Spotlight Effect (Desktop Mouse Only)
  * ------------------------------------------------------------- */
 function initCardTiltAndSpotlight() {
   const cards = document.querySelectorAll('.card-spotlight, .glass-card');
+  if (!cards.length) return;
 
-  cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+  const mobileOrTouchQuery = window.matchMedia('(max-width: 768px), (hover: none), (pointer: coarse)');
+  const desktopMouseQuery = window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)');
 
-      // Update CSS variables for radial spotlight
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
+  function isMobileOrTouch() {
+    return window.innerWidth <= 768 || mobileOrTouchQuery.matches || !desktopMouseQuery.matches;
+  }
 
-      // 3D tilt calculation
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const rotateX = ((y - centerY) / centerY) * -6; // max 6 deg
-      const rotateY = ((x - centerX) / centerX) * 6;
+  let listenersAttached = false;
+  const handlers = new Map();
 
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+  function attachDesktopListeners() {
+    if (listenersAttached || isMobileOrTouch()) return;
+
+    cards.forEach((card) => {
+      const onMove = (e) => {
+        if (isMobileOrTouch()) return;
+        if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
+
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        // Update CSS variables for radial spotlight
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+        // 3D tilt calculation
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6; // max 6 deg
+        const rotateY = ((x - centerX) / centerX) * 6;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      };
+
+      const onLeave = () => {
+        if (isMobileOrTouch()) {
+          card.style.removeProperty('transform');
+          return;
+        }
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      };
+
+      card.addEventListener('mousemove', onMove);
+      card.addEventListener('mouseleave', onLeave);
+      handlers.set(card, { onMove, onLeave });
     });
 
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)`;
+    listenersAttached = true;
+  }
+
+  function detachDesktopListeners() {
+    if (listenersAttached) {
+      handlers.forEach(({ onMove, onLeave }, card) => {
+        card.removeEventListener('mousemove', onMove);
+        card.removeEventListener('mouseleave', onLeave);
+      });
+      handlers.clear();
+      listenersAttached = false;
+    }
+
+    cards.forEach((card) => {
+      card.style.removeProperty('transform');
+      card.style.removeProperty('--mouse-x');
+      card.style.removeProperty('--mouse-y');
     });
-  });
+  }
+
+  function syncDeviceMode() {
+    if (isMobileOrTouch()) {
+      detachDesktopListeners();
+    } else {
+      attachDesktopListeners();
+    }
+  }
+
+  syncDeviceMode();
+  window.addEventListener('resize', syncDeviceMode, { passive: true });
+  mobileOrTouchQuery.addEventListener?.('change', syncDeviceMode);
+  desktopMouseQuery.addEventListener?.('change', syncDeviceMode);
 }
 
 /* -------------------------------------------------------------

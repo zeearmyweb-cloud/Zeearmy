@@ -228,16 +228,18 @@ body {
   transition: opacity 0.4s ease;
 }
 
-.glass-card:hover {
-  background: var(--bg-card-hover);
-  border-color: rgba(192, 132, 252, 0.35);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8),
-              0 0 30px -5px rgba(124, 58, 237, 0.25);
-  transform: translateY(-6px);
-}
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .glass-card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(192, 132, 252, 0.35);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8),
+                0 0 30px -5px rgba(124, 58, 237, 0.25);
+    transform: translateY(-6px);
+  }
 
-.glass-card:hover::before {
-  opacity: 1;
+  .glass-card:hover::before {
+    opacity: 1;
+  }
 }
 
 /* Interactive Antigravity Canvas Container */
@@ -270,10 +272,12 @@ body {
   transition: all 0.25s ease;
 }
 
-.antigravity-badge:hover {
-  border-color: #E879F9;
-  box-shadow: 0 10px 30px -4px rgba(232, 121, 249, 0.4);
-  transform: scale(1.05);
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .antigravity-badge:hover {
+    border-color: #E879F9;
+    box-shadow: 0 10px 30px -4px rgba(232, 121, 249, 0.4);
+    transform: scale(1.05);
+  }
 }
 
 /* Custom Cursor Pointer Glow effect */
@@ -339,8 +343,10 @@ body {
   border-radius: 50%;
 }
 
-.card-spotlight:hover::after {
-  opacity: 1;
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .card-spotlight:hover::after {
+    opacity: 1;
+  }
 }
 
 /* Custom form inputs */
@@ -528,13 +534,15 @@ body {
               box-shadow 0.32s ease;
 }
 
-.home-specialty-card:hover {
-  background: rgba(20, 17, 36, 0.78);
-  border-color: rgba(139, 92, 246, 0.42);
-  box-shadow:
-    0 18px 40px -14px rgba(0, 0, 0, 0.78),
-    0 0 28px -6px rgba(124, 58, 237, 0.34);
-  transform: translateY(-4px);
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .home-specialty-card:hover {
+    background: rgba(20, 17, 36, 0.78);
+    border-color: rgba(139, 92, 246, 0.42);
+    box-shadow:
+      0 18px 40px -14px rgba(0, 0, 0, 0.78),
+      0 0 28px -6px rgba(124, 58, 237, 0.34);
+    transform: translateY(-4px);
+  }
 }
 
 /* Smooth Scroll Reveal Animation */
@@ -550,4 +558,40 @@ html.js-reveal-ready .reveal-on-scroll {
 html.js-reveal-ready .reveal-on-scroll.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Disable 3D tilt, hover lift, scale & movement transitions on cards for mobile & touch devices */
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+  .glass-card,
+  .glass-card:hover,
+  .glass-card:active,
+  .card-spotlight,
+  .card-spotlight:hover,
+  .card-spotlight:active,
+  .home-specialty-card,
+  .home-specialty-card:hover,
+  .home-specialty-card:active,
+  html.js-reveal-ready .home-specialty-card.reveal-on-scroll,
+  .antigravity-badge,
+  .antigravity-badge:hover,
+  #servicios .grid > div.group,
+  #servicios .grid > div.group:hover,
+  #servicios .grid > div.group .group-hover\:scale-110 {
+    transform: none !important;
+    perspective: none !important;
+    transition: none !important;
+    animation: none !important;
+    will-change: auto !important;
+  }
+
+  .glass-card.hero-fade-up-delay-1,
+  html.js-reveal-ready .home-specialty-card.reveal-on-scroll {
+    opacity: 1 !important;
+  }
+
+  .card-spotlight::after,
+  .card-spotlight:hover::after {
+    opacity: 0 !important;
+    display: none !important;
+  }
 }
